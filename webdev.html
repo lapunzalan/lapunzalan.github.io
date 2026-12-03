@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,13 +6,163 @@
 
     <title>Web Development | Lea Ann Punzalan</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap"rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        /* QR CODE BUTTON */
+        .qr-btn {
+            width: 48px;
+            min-width: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #212529;
+            border-radius: 0;
+            background: transparent;
+            color: #212529;
+            font-size: 20px;
+        }
+
+        .qr-btn:hover {
+            background: #212529;
+            color: #fff;
+        }
+
+        /* QR CODE MODAL */
+        .qr-modal .modal-content {
+            border: 2px solid #212529;
+            border-radius: 0;
+            background: #F7F1EB;
+            overflow: hidden;
+        }
+
+        .qr-modal .modal-header {
+            background: #5C202C;
+            color: #fff;
+            border-bottom: 2px solid #212529;
+            padding: 20px 24px;
+        }
+
+        .qr-modal .modal-title {
+            font-family: "Silkscreen", sans-serif;
+            font-size: 13px;
+        }
+
+        .qr-modal .btn-close {
+            filter: invert(1);
+        }
+
+        .qr-modal .modal-body {
+            padding: 28px;
+        }
+
+        .qr-activity-label {
+            display: inline-block;
+            background: #5C202C;
+            color: #fff;
+            padding: 7px 12px;
+            font-family: "Silkscreen", sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        #qrProjectTitle {
+            font-family: "Silkscreen", sans-serif;
+            font-size: 13px;
+            color: #212529;
+            line-height: 1.7;
+        }
+
+        .qr-category {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #5C202C;
+            font-weight: bold;
+        }
+
+        .qr-image-wrap {
+            display: inline-block;
+            padding: 15px;
+            background: #fff;
+            border: 2px solid #212529;
+            box-shadow: 6px 6px 0 #5C202C;
+        }
+
+        .qr-image {
+            display: block;
+            width: 220px;
+            height: 220px;
+            max-width: 100%;
+        }
+
+        .qr-instruction {
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .qr-project-url {
+            display: block;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            color: #5C202C;
+            font-size: 11px;
+            text-decoration: underline;
+            margin-top: 8px;
+        }
+
+        .qr-project-url:hover {
+            color: #212529;
+        }
+
+        .qr-action-btn {
+            border: 1px solid #212529;
+            border-radius: 0;
+            padding: 11px 16px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .qr-open-btn {
+            background: #5C202C;
+            color: #fff;
+        }
+
+        .qr-open-btn:hover {
+            background: #212529;
+            color: #fff;
+        }
+
+        .qr-copy-btn {
+            background: transparent;
+            color: #212529;
+        }
+
+        .qr-copy-btn:hover {
+            background: #212529;
+            color: #fff;
+        }
+
+        @media (max-width: 400px) {
+            .qr-modal .modal-body {
+                padding: 22px 15px;
+            }
+
+            .qr-image {
+                width: 190px;
+                height: 190px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
+    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
         <div class="container">
             <a class="navbar-brand" href="index.html">
@@ -29,10 +178,20 @@
             <div class="collapse navbar-collapse" id="navbarMenu">
                 <ul class="navbar-nav ms-auto gap-4">
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html">ABOUT ME</a></li>
-                    <li class="nav-item"><a class="nav-link" href="hobbies-goals.html">HOBBIES & GOALS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="socials-contact.html">SOCIALS & CONTACT</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="webdev.html">WEB DEVELOPMENT</a></li>
+                        <a class="nav-link" href="index.html">ABOUT ME</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="hobbies-goals.html">HOBBIES & GOALS</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="socials-contact.html">SOCIALS & CONTACT</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="webdev.html">WEB DEVELOPMENT</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -40,6 +199,7 @@
 
     <main class="page-container px-4 py-5">
 
+        <!-- PAGE INTRO -->
         <section class="text-center mb-5">
             <h1 class="fw-bold mb-3">WEB DEVELOPMENT</h1>
 
@@ -50,6 +210,7 @@
             <hr class="border-dark opacity-100 mx-auto" style="max-width: 150px;">
         </section>
 
+        <!-- ACTIVITIES -->
         <section class="mb-5">
 
             <div class="d-flex justify-content-between align-items-center mb-4">
@@ -59,6 +220,7 @@
 
             <div class="row g-4">
 
+                <!-- ACTIVITY 01 -->
                 <div class="col-md-6 col-lg-4">
                     <div class="card border-dark h-100 activity-card">
 
@@ -67,6 +229,7 @@
                         </div>
 
                         <div class="card-body d-flex flex-column p-4">
+
                             <div class="mb-3">
                                 <span class="badge text-bg-dark rounded-0">
                                     BENTO
@@ -82,17 +245,36 @@
                                 featuring a bento-style layout.
                             </p>
 
-                            <a
-                                href="bento.html"
-                                class="btn btn-activity mt-auto py-3"
-                            >
-                                VIEW ACTIVITY →
-                            </a>
-                        </div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <a
+                                    href="https://lapunzalan.github.io/bento.html"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-activity flex-grow-1 py-3"
+                                >
+                                    VIEW ACTIVITY →
+                                </a>
 
+                                <button
+                                    type="button"
+                                    class="btn qr-btn"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#qrModal"
+                                    data-activity-number="ACTIVITY 01"
+                                    data-project-category="BENTO"
+                                    data-project-title="BENTO GRID LAYOUT"
+                                    data-project-url="https://lapunzalan.github.io/bento.html"
+                                    aria-label="Show QR code for Activity 01"
+                                >
+                                    <i class="bi bi-qr-code-scan"></i>
+                                </button>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
 
+                <!-- ACTIVITY 02 -->
                 <div class="col-md-6 col-lg-4">
                     <div class="card border-dark h-100 activity-card">
 
@@ -101,6 +283,7 @@
                         </div>
 
                         <div class="card-body d-flex flex-column p-4">
+
                             <div class="mb-3">
                                 <span class="badge text-bg-dark rounded-0">
                                     RUBY
@@ -117,58 +300,94 @@
                                 first studio album, Ruby.
                             </p>
 
-                            <a
-                                href="https://lapunzalan.github.io/WebDev/Activity2/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="btn btn-activity mt-auto py-3"
-                            >
-                                VIEW ACTIVITY →
-                            </a>
-                        </div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <a
+                                    href="https://lapunzalan.github.io/WebDev/Activity2/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-activity flex-grow-1 py-3"
+                                >
+                                    VIEW ACTIVITY →
+                                </a>
 
+                                <button
+                                    type="button"
+                                    class="btn qr-btn"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#qrModal"
+                                    data-activity-number="ACTIVITY 02"
+                                    data-project-category="RUBY"
+                                    data-project-title="JENNIE'S RUBY WEBSITE"
+                                    data-project-url="https://lapunzalan.github.io/WebDev/Activity2/"
+                                    aria-label="Show QR code for Activity 02"
+                                >
+                                    <i class="bi bi-qr-code-scan"></i>
+                                </button>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
 
+                <!-- ACTIVITY 03 -->
                 <div class="col-md-6 col-lg-4">
                     <div class="card border-dark h-100 activity-card">
-                
+
                         <div class="card-header border-dark py-3">
                             ACTIVITY 03
                         </div>
-                
+
                         <div class="card-body d-flex flex-column p-4">
+
                             <div class="mb-3">
                                 <span class="badge text-bg-dark rounded-0">
                                     KINGSHOT
                                 </span>
                             </div>
-                
+
                             <h3 class="h6 fw-bold mb-3">
                                 KINGSHOT ARCHIVES
                             </h3>
-                
+
                             <p>
                                 Explore my third web development activity,
                                 featuring a Kingshot HeroDex with hero collection,
                                 search, filters, and detailed hero information.
                             </p>
-                
-                            <a
-                                href="https://lapunzalan.github.io/WebDev/Activity3/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="btn btn-activity mt-auto py-3"
-                            >
-                                VIEW ACTIVITY →
-                            </a>
+
+                            <div class="d-flex gap-2 mt-auto">
+                                <a
+                                    href="https://lapunzalan.github.io/WebDev/Activity3/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-activity flex-grow-1 py-3"
+                                >
+                                    VIEW ACTIVITY →
+                                </a>
+
+                                <button
+                                    type="button"
+                                    class="btn qr-btn"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#qrModal"
+                                    data-activity-number="ACTIVITY 03"
+                                    data-project-category="KINGSHOT"
+                                    data-project-title="KINGSHOT ARCHIVES"
+                                    data-project-url="https://lapunzalan.github.io/WebDev/Activity3/"
+                                    aria-label="Show QR code for Activity 03"
+                                >
+                                    <i class="bi bi-qr-code-scan"></i>
+                                </button>
+                            </div>
+
                         </div>
-                
                     </div>
                 </div>
+
             </div>
         </section>
 
+        <!-- BACK TO HOME -->
         <section class="text-center py-4">
             <p class="mb-3">EVERY PROJECT IS PART OF MY LEARNING JOURNEY.</p>
 
@@ -179,33 +398,185 @@
 
     </main>
 
-    <footer class="footer-custom">
+    <!-- QR CODE MODAL -->
+    <div
+        class="modal fade qr-modal"
+        id="qrModal"
+        tabindex="-1"
+        aria-labelledby="qrModalTitle"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
 
-        <div class="footer-left">
-            <img src="assets/images/logo.png" alt="Logo">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="qrModalTitle">
+                        SCAN TO VIEW ACTIVITY
+                    </h5>
 
-            <p>
-                © 2026 LEA ANN PUNZALAN<br>
-                BSIT STUDENT · DESIGNED WITH FIGMA
-            </p>
-        </div>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+                </div>
 
-        <div class="footer-center">
-            PAGE 4 OF 5
-        </div>
+                <div class="modal-body text-center">
 
-        <div class="footer-progress">
-            <div class="progress-track">
-                <div class="progress-fill" style="width: 100%;"></div>
+                    <span id="qrActivityNumber" class="qr-activity-label mb-3">
+                        ACTIVITY 01
+                    </span>
+
+                    <h5 id="qrProjectTitle" class="my-3">
+                        PROJECT TITLE
+                    </h5>
+
+                    <p id="qrProjectCategory" class="qr-category mb-4">
+                        CATEGORY
+                    </p>
+
+                    <div class="qr-image-wrap mb-4">
+                        <img
+                            id="qrImage"
+                            class="qr-image"
+                            src=""
+                            alt="QR Code for selected activity"
+                        >
+                    </div>
+
+                    <p class="qr-instruction mb-2">
+                        <i class="bi bi-phone me-1"></i>
+                        SCAN THIS CODE WITH YOUR PHONE
+                    </p>
+
+                    <a
+                        id="qrProjectLink"
+                        class="qr-project-url mb-4"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open activity link
+                    </a>
+
+                    <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
+
+                        <a
+                            id="qrOpenButton"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn qr-action-btn qr-open-btn"
+                        >
+                            <i class="bi bi-box-arrow-up-right me-1"></i>
+                            OPEN PROJECT
+                        </a>
+
+                        <button
+                            type="button"
+                            id="qrCopyButton"
+                            class="btn qr-action-btn qr-copy-btn"
+                        >
+                            <i class="bi bi-copy me-1"></i>
+                            COPY LINK
+                        </button>
+
+                    </div>
+
+                </div>
             </div>
         </div>
+    </div>
 
-    </footer>
+    <!-- BOOTSTRAP -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    ></script>
+    <!-- QR CODE GENERATOR -->
+    <script>
+        const qrModal = document.getElementById("qrModal");
 
+        const qrImage = document.getElementById("qrImage");
+        const qrActivityNumber = document.getElementById("qrActivityNumber");
+        const qrProjectTitle = document.getElementById("qrProjectTitle");
+        const qrProjectCategory = document.getElementById("qrProjectCategory");
+        const qrProjectLink = document.getElementById("qrProjectLink");
+        const qrOpenButton = document.getElementById("qrOpenButton");
+        const qrCopyButton = document.getElementById("qrCopyButton");
+
+        let currentProjectUrl = "";
+
+        // GENERATE QR CODE
+        const getQR = (url) => {
+            qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&data="
+                + encodeURIComponent(url);
+        };
+
+        // GET SELECTED ACTIVITY
+        qrModal.addEventListener("show.bs.modal", event => {
+            const button = event.relatedTarget;
+
+            const activityNumber = button.dataset.activityNumber;
+            const projectCategory = button.dataset.projectCategory;
+            const projectTitle = button.dataset.projectTitle;
+            const projectUrl = button.dataset.projectUrl;
+
+            currentProjectUrl = projectUrl;
+
+            qrActivityNumber.innerHTML = activityNumber;
+            qrProjectTitle.innerHTML = projectTitle;
+            qrProjectCategory.innerHTML = projectCategory;
+
+            getQR(projectUrl);
+
+            qrImage.alt = "QR Code for " + projectTitle;
+
+            qrProjectLink.href = projectUrl;
+            qrProjectLink.textContent = projectUrl;
+
+            qrOpenButton.href = projectUrl;
+
+            qrCopyButton.innerHTML =
+                '<i class="bi bi-copy me-1"></i> COPY LINK';
+        });
+
+        // COPY PROJECT LINK
+        qrCopyButton.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(currentProjectUrl);
+
+                qrCopyButton.innerHTML =
+                    '<i class="bi bi-check-lg me-1"></i> COPIED!';
+
+            } catch (error) {
+                const tempInput = document.createElement("textarea");
+
+                tempInput.value = currentProjectUrl;
+                document.body.appendChild(tempInput);
+
+                tempInput.select();
+                document.execCommand("copy");
+
+                tempInput.remove();
+
+                qrCopyButton.innerHTML =
+                    '<i class="bi bi-check-lg me-1"></i> COPIED!';
+            }
+
+            setTimeout(() => {
+                qrCopyButton.innerHTML =
+                    '<i class="bi bi-copy me-1"></i> COPY LINK';
+            }, 2000);
+        });
+
+        // CLEAR QR CODE WHEN MODAL CLOSES
+        qrModal.addEventListener("hidden.bs.modal", () => {
+            qrImage.src = "";
+            currentProjectUrl = "";
+        });
+    </script>
+
+    <!-- EXISTING SCRIPT -->
     <script src="assets/js/script.js"></script>
 
 </body>
